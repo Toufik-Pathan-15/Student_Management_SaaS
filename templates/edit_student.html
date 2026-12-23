@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Student | Student Portal{% endblock %}
+
+{% block content %}
+
+<div class="form-page">
+
+    <div class="form-heading">
+        <p class="eyebrow">STUDENT MANAGEMENT</p>
+        <h1>Update Student</h1>
+        <p>Modify the student information below.</p>
+    </div>
+
+    <div class="form-card">
+
+        <form method="POST"
+              action="{{ url_for('edit_student', id=student.id) }}">
+
+            <div class="form-group">
+                <label for="name">Student Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ request.form.get('name', student.name) }}"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="roll_no">Roll Number</label>
+
+                <input
+                    type="text"
+                    id="roll_no"
+                    name="roll_no"
+                    value="{{ request.form.get('roll_no', student.roll_no) }}"
+                    maxlength="30"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="department">Department</label>
+
+                <select id="department" name="department" required>
+
+                    {% for dept in [
+                        'Computer Science',
+                        'Information Technology',
+                        'Artificial Intelligence',
+                        'Electronics',
+                        'Mechanical',
+                        'Civil'
+                    ] %}
+
+                    <option value="{{ dept }}"
+                        {% if request.form.get('department', student.department) == dept %}
+                            selected
+                        {% endif %}>
+                        {{ dept }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ request.form.get('email', student.email) }}"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+
+            <div class="form-actions">
+
+                <a href="{{ url_for('index') }}" class="secondary-button">
+                    Cancel
+                </a>
+
+                <button type="submit" class="primary-button">
+                    Update Student
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

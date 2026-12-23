@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Student | Student Portal{% endblock %}
+
+{% block content %}
+
+<div class="form-page">
+
+    <div class="form-heading">
+        <p class="eyebrow">STUDENT REGISTRATION</p>
+        <h1>Add New Student</h1>
+        <p>Enter the student details below.</p>
+    </div>
+
+    <div class="form-card">
+
+        <form method="POST" action="{{ url_for('add_student') }}">
+
+            <div class="form-group">
+                <label for="name">Student Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter student name"
+                    maxlength="100"
+                    required
+                    value="{{ request.form.get('name', '') }}"
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="roll_no">Roll Number</label>
+
+                <input
+                    type="text"
+                    id="roll_no"
+                    name="roll_no"
+                    placeholder="Enter roll number"
+                    maxlength="30"
+                    required
+                    value="{{ request.form.get('roll_no', '') }}"
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="department">Department</label>
+
+                <select id="department" name="department" required>
+
+                    <option value="">Select Department</option>
+
+                    {% for dept in [
+                        'Computer Science',
+                        'Information Technology',
+                        'Artificial Intelligence',
+                        'Electronics',
+                        'Mechanical',
+                        'Civil'
+                    ] %}
+
+                    <option value="{{ dept }}"
+                        {% if request.form.get('department') == dept %}
+                            selected
+                        {% endif %}>
+                        {{ dept }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@gmail.com"
+                    maxlength="150"
+                    required
+                    value="{{ request.form.get('email', '') }}"
+                >
+            </div>
+
+
+            <div class="form-actions">
+
+                <a href="{{ url_for('index') }}" class="secondary-button">
+                    Cancel
+                </a>
+
+                <button type="submit" class="primary-button">
+                    Save Student
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
