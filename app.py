@@ -28,7 +28,7 @@ if database_url:
         database_url = database_url.replace(
             "postgres://", "postgresql://", 1
         )
-    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+    app.config["SQLALCHEMY_DATABASE_URI"] = postgresql://studentadmin:Oxu8F51QjbqGUbHpu15JIAglQ0yxQtpn@dpg-dcll28gu01pc73e7l64g-a/studentdb_0slk
 else:
     # Local development fallback
     app.config["SQLALCHEMY_DATABASE_URI"] = (
